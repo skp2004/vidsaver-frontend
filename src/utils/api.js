@@ -1,8 +1,13 @@
 import axios from 'axios';
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? 'https://vidsaver-backend-s4zl.onrender.com/api' : '/api')
+).replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: '/api',
-  timeout: 30000,
+  baseURL: API_BASE_URL,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -88,7 +93,7 @@ export async function cancelDownload(downloadId) {
  * Get the direct download file URL (for <a> href or programmatic download).
  */
 export function getDownloadUrl(downloadId) {
-  return `/api/download/${downloadId}/file`;
+  return `${API_BASE_URL}/download/${downloadId}/file`;
 }
 
 export default api;
