@@ -2,7 +2,12 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import DownloaderSection from '../Downloader/DownloaderSection';
 
-export default function HeroSection() {
+export default function HeroSection({
+  badge = 'Fast, Free & No Registration',
+  headlinePrefix,
+  headlineHighlight,
+  subtitle = 'Paste a link below to save videos up to 4K or extract crisp audio in MP3, M4A, and WAV with VidSaver.',
+}) {
   return (
     <section
       id="hero"
@@ -27,7 +32,7 @@ export default function HeroSection() {
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-6"
         >
           <span className="w-2 h-2 rounded-full bg-blue-600" />
-          <span>Fast, Free &amp; No Registration</span>
+          <span>{badge}</span>
         </motion.div>
 
         {/* Clean Headline */}
@@ -37,9 +42,18 @@ export default function HeroSection() {
           transition={{ duration: 0.4, delay: 0.05 }}
           className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-tight mb-5"
         >
-          Download Any{' '}
-          <span className="text-blue-600 dark:text-blue-500">Video</span> or{' '}
-          <span className="text-blue-600 dark:text-blue-500">Audio</span>
+          {headlinePrefix && headlineHighlight ? (
+            <>
+              {headlinePrefix}{' '}
+              <span className="text-blue-600 dark:text-blue-500">{headlineHighlight}</span>
+            </>
+          ) : (
+            <>
+              Download Any{' '}
+              <span className="text-blue-600 dark:text-blue-500">Video</span> or{' '}
+              <span className="text-blue-600 dark:text-blue-500">Audio</span>
+            </>
+          )}
         </motion.h1>
 
         {/* Subtext */}
@@ -49,7 +63,7 @@ export default function HeroSection() {
           transition={{ duration: 0.4, delay: 0.1 }}
           className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          Paste a link below to save videos up to 4K or extract crisp audio in MP3, M4A, and WAV with VidSaver.
+          {subtitle}
         </motion.p>
 
         {/* Downloader */}

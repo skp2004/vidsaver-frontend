@@ -1,6 +1,10 @@
-# robots.txt for VidSaver
+# robots.txt for VidSaver (https://vidsaver.syncus.cc)
 User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://vidsaver.app/sitemap.xml
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+Sitemap: https://vidsaver.syncus.cc/sitemap.xml

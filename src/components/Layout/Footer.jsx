@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { HiDownload } from 'react-icons/hi';
 import { FaGithub, FaTwitter, FaDiscord } from 'react-icons/fa';
+import { seoPages } from '../../data/seoPages';
 
 const quickLinks = [
   { label: 'Home', to: '/' },
@@ -14,13 +15,6 @@ const legalLinks = [
   { label: 'Terms of Use', to: '/terms' },
   { label: 'Privacy Policy', to: '/privacy' },
   { label: 'DMCA', to: '/dmca' },
-];
-
-const supportLinks = [
-  { label: 'Report a Bug', href: '#' },
-  { label: 'Feature Request', href: '#' },
-  { label: 'Contact Us', href: '#' },
-  { label: 'Status Page', href: '#' },
 ];
 
 const socialLinks = [
@@ -102,20 +96,20 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Support */}
+          {/* Popular Downloaders (SEO Internal Links) */}
           <div>
             <h3 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
-              Support
+              Downloaders
             </h3>
             <ul className="space-y-2.5">
-              {supportLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
+              {seoPages.map((page) => (
+                <li key={page.slug}>
+                  <Link
+                    to={page.path}
                     className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
-                    {link.label}
-                  </a>
+                    {page.navLabel}
+                  </Link>
                 </li>
               ))}
             </ul>

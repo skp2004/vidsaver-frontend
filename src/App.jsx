@@ -3,9 +3,11 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Layout/Navbar';
 import Footer from './components/Layout/Footer';
 import ScrollToTop from './components/UI/ScrollToTop';
+import { seoPages } from './data/seoPages';
 
 // Lazy-loaded pages
 const Home = lazy(() => import('./pages/Home'));
+const DownloaderLanding = lazy(() => import('./pages/DownloaderLanding'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const DMCA = lazy(() => import('./pages/DMCA'));
@@ -31,6 +33,13 @@ export default function App() {
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Home />} />
+              {seoPages.map((page) => (
+                <Route
+                  key={page.slug}
+                  path={page.path}
+                  element={<DownloaderLanding seo={page} />}
+                />
+              ))}
               <Route path="/terms" element={<Terms />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/dmca" element={<DMCA />} />
