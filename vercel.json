@@ -5,7 +5,7 @@
       "destination": "https://vidsaver-backend-s4zl.onrender.com/api/$1"
     },
     {
-      "source": "/((?!api/|assets/|sitemap\\.xml|robots\\.txt|favicon\\.svg).*)",
+      "source": "/((?!api/|assets/|sitemap\\.xml|robots\\.txt|BingSiteAuth\\.xml|favicon\\.svg).*)",
       "destination": "/index.html"
     }
   ]
