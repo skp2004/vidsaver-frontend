@@ -14,6 +14,7 @@ import {
   ResponsiveBannerAd,
   DownloadSquareAd,
 } from '../Ads/AdBanner';
+import AdBlockNotice from '../Ads/AdBlockNotice';
 
 import {
   fetchMediaInfo,
@@ -274,6 +275,8 @@ export default function DownloaderSection() {
 
   return (
     <div className="w-full space-y-6">
+      <AdBlockNotice />
+
       <UrlInput
         value={urlInput}
         onChange={setUrlInput}
