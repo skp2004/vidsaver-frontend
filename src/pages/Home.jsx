@@ -5,6 +5,7 @@ import Features from '../components/Sections/Features';
 import Platforms from '../components/Sections/Platforms';
 import FAQ from '../components/Sections/FAQ';
 import CopyrightNotice from '../components/Sections/CopyrightNotice';
+import { NativeBannerAd } from '../components/Ads/AdBanner';
 import { SITE_URL } from '../data/seoPages';
 
 export default function Home() {
@@ -24,6 +25,8 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+
+      <NativeBannerAd />
 
       <div className="relative">
         {/* Subtle section divider */}

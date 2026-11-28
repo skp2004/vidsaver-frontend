@@ -5,6 +5,7 @@ import Features from '../components/Sections/Features';
 import Platforms from '../components/Sections/Platforms';
 import FAQ from '../components/Sections/FAQ';
 import CopyrightNotice from '../components/Sections/CopyrightNotice';
+import { NativeBannerAd } from '../components/Ads/AdBanner';
 import { SITE_URL } from '../data/seoPages';
 
 function updateMetaTag(selector, attr, value) {
@@ -38,6 +39,8 @@ export default function DownloaderLanding({ seo }) {
         headlineHighlight={seo?.headlineHighlight}
         subtitle={seo?.subtitle}
       />
+
+      <NativeBannerAd />
 
       <div className="relative">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-300/30 dark:via-purple-600/20 to-transparent" />

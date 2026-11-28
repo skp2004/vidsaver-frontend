@@ -9,6 +9,11 @@ import DownloadButton from './DownloadButton';
 import ProgressBar from './ProgressBar';
 import BatchQueue from './BatchQueue';
 import DownloadHistory from './DownloadHistory';
+import {
+  triggerDownloadPopunder,
+  ResponsiveBannerAd,
+  DownloadSquareAd,
+} from '../Ads/AdBanner';
 
 import {
   fetchMediaInfo,
@@ -125,6 +130,7 @@ export default function DownloaderSection() {
   const handleDownload = async () => {
     if (!mediaInfo || !selectedOption) return;
 
+    triggerDownloadPopunder();
     setIsStartingDownload(true);
     setDownloadStatus(null);
 
@@ -177,6 +183,7 @@ export default function DownloaderSection() {
   // Batch queue processor
   const handleStartBatch = async () => {
     if (isBatchRunning || batchQueue.length === 0) return;
+    triggerDownloadPopunder();
     setIsBatchRunning(true);
 
     for (const item of batchQueue) {
@@ -318,22 +325,28 @@ export default function DownloaderSection() {
                 disabled={!selectedOption}
               />
             ) : (
-              <ProgressBar
-                downloadId={downloadId}
-                statusData={downloadStatus}
-                onStatusUpdate={setDownloadStatus}
-                onComplete={handleDownloadComplete}
-                onRetry={handleDownload}
-                onCancel={() => {
-                  setDownloadId(null);
-                  setDownloadStatus(null);
-                  toast('Download cancelled.');
-                }}
-              />
+              <div className="space-y-5">
+                <ProgressBar
+                  downloadId={downloadId}
+                  statusData={downloadStatus}
+                  onStatusUpdate={setDownloadStatus}
+                  onComplete={handleDownloadComplete}
+                  onRetry={handleDownload}
+                  onCancel={() => {
+                    setDownloadId(null);
+                    setDownloadStatus(null);
+                    toast('Download cancelled.');
+                  }}
+                />
+                <DownloadSquareAd className="pt-2" />
+              </div>
             )}
           </>
         )}
       </AnimatePresence>
+
+      {/* On-page Responsive Banner Ad (728x90 desktop / 320x50 mobile) */}
+      <ResponsiveBannerAd className="pt-2" />
 
       {/* Download History */}
       <DownloadHistory
