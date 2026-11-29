@@ -9,11 +9,6 @@ import DownloadButton from './DownloadButton';
 import ProgressBar from './ProgressBar';
 import BatchQueue from './BatchQueue';
 import DownloadHistory from './DownloadHistory';
-import {
-  ResponsiveBannerAd,
-  DownloadSquareAd,
-} from '../Ads/AdBanner';
-import AdBlockNotice from '../Ads/AdBlockNotice';
 
 import {
   fetchMediaInfo,
@@ -272,8 +267,6 @@ export default function DownloaderSection() {
 
   return (
     <div className="w-full space-y-6">
-      <AdBlockNotice />
-
       <UrlInput
         value={urlInput}
         onChange={setUrlInput}
@@ -325,28 +318,22 @@ export default function DownloaderSection() {
                 disabled={!selectedOption}
               />
             ) : (
-              <div className="space-y-5">
-                <ProgressBar
-                  downloadId={downloadId}
-                  statusData={downloadStatus}
-                  onStatusUpdate={setDownloadStatus}
-                  onComplete={handleDownloadComplete}
-                  onRetry={handleDownload}
-                  onCancel={() => {
-                    setDownloadId(null);
-                    setDownloadStatus(null);
-                    toast('Download cancelled.');
-                  }}
-                />
-                <DownloadSquareAd className="pt-2" />
-              </div>
+              <ProgressBar
+                downloadId={downloadId}
+                statusData={downloadStatus}
+                onStatusUpdate={setDownloadStatus}
+                onComplete={handleDownloadComplete}
+                onRetry={handleDownload}
+                onCancel={() => {
+                  setDownloadId(null);
+                  setDownloadStatus(null);
+                  toast('Download cancelled.');
+                }}
+              />
             )}
           </>
         )}
       </AnimatePresence>
-
-      {/* On-page Responsive Banner Ad (728x90 desktop / 320x50 mobile) */}
-      <ResponsiveBannerAd className="pt-2" />
 
       {/* Download History */}
       <DownloadHistory
