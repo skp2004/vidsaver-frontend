@@ -10,7 +10,6 @@ import ProgressBar from './ProgressBar';
 import BatchQueue from './BatchQueue';
 import DownloadHistory from './DownloadHistory';
 import {
-  triggerDownloadPopunder,
   ResponsiveBannerAd,
   DownloadSquareAd,
 } from '../Ads/AdBanner';
@@ -131,7 +130,6 @@ export default function DownloaderSection() {
   const handleDownload = async () => {
     if (!mediaInfo || !selectedOption) return;
 
-    triggerDownloadPopunder();
     setIsStartingDownload(true);
     setDownloadStatus(null);
 
@@ -184,7 +182,6 @@ export default function DownloaderSection() {
   // Batch queue processor
   const handleStartBatch = async () => {
     if (isBatchRunning || batchQueue.length === 0) return;
-    triggerDownloadPopunder();
     setIsBatchRunning(true);
 
     for (const item of batchQueue) {
