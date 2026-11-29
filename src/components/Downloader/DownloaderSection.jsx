@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 
 import UrlInput, { parseUrls } from './UrlInput';
 import PreviewCard from './PreviewCard';
+import TrimSelector from './TrimSelector';
 import FormatSelector from './FormatSelector';
 import DownloadButton from './DownloadButton';
 import ProgressBar from './ProgressBar';
@@ -26,6 +27,7 @@ export default function DownloaderSection() {
 
   const [activeTab, setActiveTab] = useState('video');
   const [selectedOption, setSelectedOption] = useState(null);
+  const [trimRange, setTrimRange] = useState({ start: 0, end: 0 });
 
   const [isStartingDownload, setIsStartingDownload] = useState(false);
   const [downloadId, setDownloadId] = useState(null);
@@ -104,6 +106,7 @@ export default function DownloaderSection() {
     try {
       const info = await fetchMediaInfo(targetUrl);
       setMediaInfo(info);
+      setTrimRange({ start: 0, end: Math.floor(info?.duration || 0) });
       pickDefaultOption(info);
     } catch (err) {
       setFetchError(err.message || 'Failed to fetch media info.');
@@ -129,6 +132,11 @@ export default function DownloaderSection() {
     setDownloadStatus(null);
 
     try {
+      const totalDuration = Math.floor(mediaInfo?.duration || 0);
+      const isTrimmed =
+        totalDuration > 1 &&
+        (trimRange.start > 0 || trimRange.end < totalDuration);
+
       const res = await startDownload({
         url: mediaInfo.webpageUrl || urlInput.trim(),
         type: selectedOption.type,
@@ -136,6 +144,9 @@ export default function DownloaderSection() {
         format: selectedOption.format,
         formatId: selectedOption.formatId,
         title: mediaInfo.title,
+        ...(isTrimmed
+          ? { startTime: trimRange.start, endTime: trimRange.end }
+          : {}),
       });
 
       setDownloadId(res.downloadId);
@@ -263,6 +274,7 @@ export default function DownloaderSection() {
     setFetchError('');
     setDownloadId(null);
     setDownloadStatus(null);
+    setTrimRange({ start: 0, end: 0 });
   };
 
   return (
@@ -298,10 +310,18 @@ export default function DownloaderSection() {
         )}
       </AnimatePresence>
 
-      {/* Format Selector & Download Action */}
+      {/* Format Selector, Trim & Download Action */}
       <AnimatePresence>
         {mediaInfo && !isFetching && (
           <>
+            <TrimSelector
+              duration={mediaInfo.duration}
+              startTime={trimRange.start}
+              endTime={trimRange.end}
+              onChange={setTrimRange}
+              disabled={Boolean(downloadId) || isStartingDownload}
+            />
+
             <FormatSelector
               formats={mediaInfo.formats}
               activeTab={activeTab}
