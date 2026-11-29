@@ -78,7 +78,7 @@ export default function Navbar() {
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
           scrolled
-            ? 'bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 shadow-xs'
+            ? 'bg-white/95 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800 shadow-[0_1px_4px_rgba(0,0,0,0.04)]'
             : 'bg-transparent'
         }`}
       >

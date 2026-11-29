@@ -29,29 +29,36 @@ export default function HeroSection({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-6"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-300 mb-6"
         >
-          <span className="w-2 h-2 rounded-full bg-blue-600" />
+          <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
           <span>{badge}</span>
         </motion.div>
 
-        {/* Clean Headline */}
+        {/* Clean Headline (Satoshi + Newsreader editorial italic accent) */}
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.05 }}
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-tight mb-5"
+          className="text-4xl sm:text-5xl md:text-[3.75rem] font-extrabold tracking-[-0.035em] text-black dark:text-white leading-[1.08] mb-5"
         >
           {headlinePrefix && headlineHighlight ? (
             <>
               {headlinePrefix}{' '}
-              <span className="text-blue-600 dark:text-blue-500">{headlineHighlight}</span>
+              <span className="font-editorial font-normal text-blue-600 dark:text-blue-400">
+                {headlineHighlight}
+              </span>
             </>
           ) : (
             <>
               Download Any{' '}
-              <span className="text-blue-600 dark:text-blue-500">Video</span> or{' '}
-              <span className="text-blue-600 dark:text-blue-500">Audio</span>
+              <span className="font-editorial font-normal text-blue-600 dark:text-blue-400">
+                Video
+              </span>{' '}
+              or{' '}
+              <span className="font-editorial font-normal text-blue-600 dark:text-blue-400">
+                Audio
+              </span>
             </>
           )}
         </motion.h1>
